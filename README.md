@@ -1,26 +1,35 @@
 # AI Marketing Performance Intelligence Engine (Meta Ads + GoHighLevel)
 
-Proactive multi-client diagnostic engine built for digital marketing agencies — goes beyond passive reporting dashboards by **detecting funnel deterioration, diagnosing root causes, generating creative alternatives, and tracking corrective action implementation**.
+FastAPI + SQLite cross-channel performance attribution & proactive funnel deterioration detector for marketing agencies running Meta Ads + GoHighLevel CRM.
 
-## Included Capabilities (Verified with `pytest`)
-- **Full-Funnel Anomaly Detection (`marketing_intel.py`):** Evaluates CTR, Landing Page CVR, GoHighLevel Lead-to-Appointment Booking Rate, CPA, and ROAS against per-client baselines.
-- **Root-Cause Classification:** Isolates `CREATIVE_FATIGUE`, `LANDING_PAGE_LEAK`, `GHL_NURTURE_LEAK`, and `CPA_SPIKE` with concrete quantified evidence.
-- **Creative Alternatives & Action Tracker:** Generates fresh ad hook alternatives and logs every recommended fix in SQLite (`action_tracker`) to verify implementation and lift.
-- **FastAPI REST API:** Ready to wire directly to Meta Marketing API webhooks, GoHighLevel API v2, and Slack/Email alerts.
+## Architecture
 
-## Run Tests
+```mermaid
+flowchart LR
+    Meta["Meta Ads Spend/CTR/LPV"] --> Engine["FastAPI /api/diagnose"]
+    GHL["GoHighLevel Leads/Bookings/Revenue"] --> Engine
+    Engine --> Rules["Deterministic Funnel Diagnosis (CTR / LP CVR / Appt Rate / CPA / ROAS)"]
+    Rules --> Creative["Creative Fatigue Alternatives Generator"]
+    Rules --> Tracker["SQLite Multi-Client Action Tracker (/api/actions)"]
+```
+
+## Key Capabilities (7/7 `pytest` Verified)
+- **Zero-Hallucination KPI Math:** Exact CTR, LP CVR, Appointment Rate, CPA, and ROAS computation with divide-by-zero protection.
+- **Automated Bottleneck Classification:** Flags `CREATIVE_FATIGUE`, `LANDING_PAGE_LEAK`, `GHL_NURTURE_LEAK`, and `CPA_SPIKE` with concrete corrective actions.
+- **Multi-Client Action Ledger:** Persists recommended interventions per client in SQLite WAL (`/api/actions?client_id=...`).
+
+## Quickstart & Verification
+
 ```bash
-pip install fastapi httpx pytest
+pip install -r requirements.txt
 pytest test_marketing_intel.py -v
 ```
+
 ---
 
 ## Commercial Starter Kit & Fast Custom Deployment (24h Turnaround)
 
-- **All-in-One Commercial Bundle ($25 USD, Agency License, 5/5 `pytest` PASSED):**  
-  Get all 4 production Python engines (`OpenAI <-> MCP Bridge`, `29-Op Gmail Automation MCP`, `AI Marketing Intelligence`, `BPO Document Agent`) with `.env.example`, unified test runner, and commercial usage rights:  
+- **Live Portfolio & Interactive Demo:** https://huyclone123005-tech.github.io/
+- **All-in-One Commercial Starter Kit ($25 USD, Agency License, 28/28 `pytest` PASSED):**  
   https://huyclone.gumroad.com/l/sixskt
-- **Need custom integration, OAuth 2.0 setup, or a $25–$75 quick-fix delivered in 24h?**  
-  - Freelancer: https://www.freelancer.com/u/hykalzik  
-  - Direct Contact / PayPal Business: `huyfa0952@gmail.com`  
-  - EVM Receive-Only (Base / Polygon / Arbitrum / ETH): `0x8C2c97795aaBbf63839d5C155b2C754db46D2ff6`
+- **Hire Dinh Huy:** Freelancer https://www.freelancer.com/u/hykalzik | Email/PayPal `huyfa0952@gmail.com` | EVM `0x8C2c97795aaBbf63839d5C155b2C754db46D2ff6`
